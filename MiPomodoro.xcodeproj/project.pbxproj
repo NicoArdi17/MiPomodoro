@@ -24,17 +24,13 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		E31C11F22F48A64300A098B5 /* MiPomodoro */ = {isa = PBXFileReference; lastKnownFileType = folder; path = MiPomodoro; sourceTree = "<group>"; };
 		E35850682F39FCA100200CBF /* MiPomodoro.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MiPomodoro.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		E35850752F39FCA200200CBF /* MiPomodoroTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MiPomodoroTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		E358507F2F39FCA200200CBF /* MiPomodoroUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MiPomodoroUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		E358506A2F39FCA100200CBF /* MiPomodoro */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = MiPomodoro;
-			sourceTree = "<group>";
-		};
 		E35850782F39FCA200200CBF /* MiPomodoroTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = MiPomodoroTests;
@@ -75,7 +71,7 @@
 		E358505F2F39FCA100200CBF = {
 			isa = PBXGroup;
 			children = (
-				E358506A2F39FCA100200CBF /* MiPomodoro */,
+				E31C11F22F48A64300A098B5 /* MiPomodoro */,
 				E35850782F39FCA200200CBF /* MiPomodoroTests */,
 				E35850822F39FCA200200CBF /* MiPomodoroUITests */,
 				E35850692F39FCA100200CBF /* Products */,
@@ -106,9 +102,6 @@
 			buildRules = (
 			);
 			dependencies = (
-			);
-			fileSystemSynchronizedGroups = (
-				E358506A2F39FCA100200CBF /* MiPomodoro */,
 			);
 			name = MiPomodoro;
 			packageProductDependencies = (
@@ -390,6 +383,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 6838GH49HF;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
@@ -432,6 +426,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 6838GH49HF;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
