@@ -1,251 +1,238 @@
 import SwiftUI
 
 struct ContentView: View {
-    @StateObject private var model = PomodoroModel()
-    
-    @State private var selectedMinutes: Double = 60
-    @State private var selectedStyleIndex: Int = 1
-    @State private var isConfiguringSession = false
+    @StateObject var model = PomodoroModel()
+    @State private var showTimeSelector = false
     
     var body: some View {
-        ZStack {
-            (model.mode == .breakTime ? Color.blue.opacity(0.1) : Color.clear)
-                .ignoresSafeArea()
-            
-            // Usamos GeometryReader para asegurar que el contenido sepa cuánto espacio tiene
+        NavigationView {
             VStack {
-                if model.mode == .welcome {
-                    welcomeView
-                } else if model.mode == .finished {
-                    finishedView
-                } else {
-                    timerView
+                switch model.mode {
+                    
+                // =========================================
+                // --- A. PANTALLA DE BIENVENIDA (Rediseñada) ---
+                // =========================================
+                case .welcome:
+                    VStack { // VStack principal sin spacing fijo para usar Spacers
+                        
+                        // 1. Espacio superior suave (respeta Safe Area)
+                        Spacer(minLength: 20)
+                        
+                        // 2. SECCIÓN LOGO: Cambiado a Reloj de Arena
+                        // SF Symbol distintivo: hourglass.bottomhalf.filled
+                        Image(systemName: "hourglass.bottomhalf.filled")
+                            .font(.system(size: 80))
+                            .foregroundColor(.orange)
+                            .frame(width: 150, height: 150)
+                            .background(Circle().fill(.orange.opacity(0.1)))
+                        
+                        // 3. Espaciado dinámico
+                        Spacer()
+                        
+                        // 4. SECCIÓN TÍTULO
+                        VStack(spacing: 8) {
+                            Text("¡Bienvenido a MiPomodoro!")
+                                .font(.title) // Un poco más grande
+                                .fontWeight(.bold)
+                                .multilineTextAlignment(.center)
+                            Text("Elige tu estilo de trabajo")
+                                .font(.headline)
+                                .foregroundColor(.gray)
+                        }
+                        .padding(.horizontal)
+                        
+                        // 5. Espaciado dinámico
+                        Spacer()
+                        
+                        // 6. SECCIÓN ESTILOS (ScrollView horizontal)
+                        ScrollView(.horizontal, showsIndicators: false) {
+                            HStack(spacing: 20) {
+                                ForEach(availableStyles, id: \.name) { style in
+                                    StyleCardView(style: style, isSelected: model.currentStyle.name == style.name)
+                                        .onTapGesture {
+                                            model.currentStyle = style
+                                        }
+                                }
+                            }
+                            .padding(.horizontal, 20)
+                        }
+                        .frame(height: 180) // Altura fija para el scroll
+                        
+                        // 7. Espaciado dinámico
+                        Spacer()
+                        
+                        // 8. SECCIÓN BOTONES (Y Selector)
+                        VStack(spacing: 15) {
+                            if showTimeSelector {
+                                // --- SELECTOR DE TIEMPO ---
+                                VStack(spacing: 15) {
+                                    Text("¿Cuánto tiempo vas a dedicar?")
+                                        .font(.caption).fontWeight(.bold).foregroundColor(.blue).textCase(.uppercase)
+                                    
+                                    HStack(spacing: 30) {
+                                        Button(action: { if model.totalSessionTime > 15 { model.totalSessionTime -= 15 } }) {
+                                            Image(systemName: "minus.circle.fill").font(.largeTitle)
+                                        }
+                                        
+                                        // Formato inteligente: 1h, 1h 15min...
+                                        Text(formatMinutes(model.totalSessionTime))
+                                            .font(.title2).fontWeight(.black).frame(width: 150)
+                                        
+                                        Button(action: { if model.totalSessionTime < 480 { model.totalSessionTime += 15 } }) {
+                                            Image(systemName: "plus.circle.fill").font(.largeTitle)
+                                        }
+                                    }
+                                    
+                                    Button(action: {
+                                        model.startDefinedSession(totalMinutes: model.totalSessionTime, style: model.currentStyle)
+                                        showTimeSelector = false
+                                    }) {
+                                        Text("Empezar Sesión de \(formatMinutes(model.totalSessionTime))")
+                                            .font(.headline).foregroundColor(.white).frame(maxWidth: .infinity).padding()
+                                            .background(Color.blue).cornerRadius(15)
+                                    }
+                                    
+                                    Button("Cancelar") { withAnimation { showTimeSelector = false } }
+                                        .foregroundColor(.gray).font(.subheadline)
+                                }
+                                .padding().background(Color.gray.opacity(0.05)).cornerRadius(25)
+                                .transition(.scale.combined(with: .opacity))
+                                
+                            } else {
+                                // --- BOTONES PRINCIPALES ---
+                                Button(action: { model.startInfiniteLoop() }) {
+                                    Label("Ciclo Infinito (\(model.currentStyle.name))", systemImage: "infinity")
+                                        .font(.headline).foregroundColor(.white).frame(maxWidth: .infinity).padding()
+                                        .background(Color.orange).cornerRadius(15)
+                                }
+                                
+                                Button(action: { withAnimation(.spring()) { showTimeSelector = true } }) {
+                                    Label("Tiempo Definido...", systemImage: "timer")
+                                        .font(.headline).foregroundColor(.white).frame(maxWidth: .infinity).padding()
+                                        .background(Color.blue).cornerRadius(15)
+                                }
+                            }
+                        }
+                        .padding(.horizontal, 30)
+                        
+                        // 9. Espacio inferior suave
+                        Spacer(minLength: 20)
+                    }
+                    // Importante: Quitamos el Spacer() del final y el padding global superior
+                    .navigationBarHidden(true)
+                    
+                case .work, .breakTime:
+                    TimerView(model: model)
+                    
+                case .finished:
+                    FinishedView(model: model)
                 }
             }
-            .padding()
-            .frame(minWidth: 500, minHeight: 450)
-            .alert("¡Ciclo completado!", isPresented: $model.showWorkFinishedAlert) {
-                Button("Posponer (+2 min)") { model.snoozeWork() }
-                Button("Tomar Descanso") { model.startBreak() }
-            } message: {
-                Text("¿Quieres trabajar un poco más o descansar?")
-            }
+        }
+        .alert("¡Trabajo Completado!", isPresented: $model.showWorkFinishedAlert) {
+            Button("2 Minutos Extra", action: { model.snoozeWork() })
+            Button("Empezar Descanso", action: { model.startBreak() })
+            Button("Cancelar", role: .cancel, action: { model.stopTimer() })
+        } message: {
+            Text("¿Qué quieres hacer ahora?")
         }
     }
     
-    // --- VISTAS ---
-    
-    var welcomeView: some View {
+    // Función auxiliar para formato inteligente (1h, 1h 15min...)
+    func formatMinutes(_ totalMinutes: Int) -> String {
+        let hours = totalMinutes / 60
+        let minutes = totalMinutes % 60
+        if hours > 0 {
+            return minutes > 0 ? "\(hours)h \(minutes)min" : "\(hours)h"
+        } else {
+            return "\(minutes)min"
+        }
+    }
+}
+
+// =========================================
+// --- SUBVISTAS (Permanecen igual) ---
+// =========================================
+
+struct TimerView: View {
+    @ObservedObject var model: PomodoroModel
+    var body: some View {
         VStack(spacing: 30) {
-            Spacer() // Centra verticalmente el contenido de bienvenida
+            Text(model.mode == .work ? "Trabajo" : "Descanso")
+                .font(.headline).padding(.horizontal, 15).padding(.vertical, 8)
+                .background(model.mode == .work ? Color.orange.opacity(0.1) : Color.blue.opacity(0.1))
+                .foregroundColor(model.mode == .work ? Color.orange : Color.blue).cornerRadius(10)
             
-            Text("Bienvenido a tu Pomodoro")
-                .font(.largeTitle)
-                .bold()
-            
-            if isConfiguringSession {
-                configPanelView
-            } else {
-                mainButtonsView
-            }
+            Text(formatSeconds(model.timeRemaining))
+                .font(.system(size: 90, weight: .bold, design: .monospaced))
+                .foregroundColor(model.mode == .work ? .orange : .blue)
             
             Spacer()
-        }
-    }
-    
-    var configPanelView: some View {
-        VStack(spacing: 25) {
-            Text("Configura tu sesión").font(.headline)
-            VStack {
-                Text("Tiempo Total: \(Int(selectedMinutes)) minutos")
-                    .font(.title2).monospacedDigit()
-                Slider(value: $selectedMinutes, in: 15...240, step: 15).frame(width: 250)
-            }
-            VStack {
-                Text("Estilo de Trabajo").font(.caption).foregroundColor(.secondary)
-                Picker("Estilo", selection: $selectedStyleIndex) {
-                    ForEach(0..<availableStyles.count, id: \.self) { index in
-                        Text(availableStyles[index].name).tag(index)
-                    }
-                }
-                .pickerStyle(.segmented).frame(width: 300)
-                let style = availableStyles[selectedStyleIndex]
-                Text("\(style.workMinutes) min trabajo / \(style.breakMinutes) min descanso")
-                    .font(.caption).foregroundColor(.gray).padding(.top, 5)
-            }
-            HStack(spacing: 20) {
-                Button("Cancelar") { withAnimation { isConfiguringSession = false } }
-                    .keyboardShortcut(.cancelAction)
-                Button("Comenzar Sesión") {
-                    model.startDefinedSession(totalMinutes: Int(selectedMinutes), style: availableStyles[selectedStyleIndex])
-                }
-                .buttonStyle(.borderedProminent)
-                .keyboardShortcut(.defaultAction)
-            }
-        }
-        .padding(30)
-        .background(Color.gray.opacity(0.1))
-        .cornerRadius(20)
-        .transition(.scale)
-    }
-    
-    var mainButtonsView: some View {
-        HStack(spacing: 20) {
-            Button(action: { withAnimation { isConfiguringSession = true } }) {
-                VStack {
-                    Image(systemName: "clock").font(.largeTitle).padding(.bottom, 5)
-                    Text("Tiempo Definido").fontWeight(.medium)
-                }
-            }
-            .buttonStyle(WelcomeButtonStyle(color: .blue))
             
-            Button(action: { model.startInfiniteLoop() }) {
-                VStack {
-                    Image(systemName: "infinity").font(.largeTitle).padding(.bottom, 5)
-                    Text("Ciclo Infinito").fontWeight(.medium)
-                }
-            }
-            .buttonStyle(WelcomeButtonStyle(color: .orange))
-        }
-    }
-    
-    // --- ESTA ES LA PARTE QUE HEMOS MEJORADO PARA EL LAYOUT FIJO ---
-    var timerView: some View {
-        VStack {
-            // 1. CABECERA (FIJA ARRIBA)
-            HStack {
-                Button(action: { model.resetToMenu() }) {
-                    HStack { Image(systemName: "chevron.left"); Text("Menú") }
-                }
-                Spacer() // Este Spacer empuja los elementos a los extremos
-                if model.cyclesRemaining > 0 {
-                    Text("Ciclos restantes: \(model.cyclesRemaining)")
-                        .font(.caption).foregroundColor(.secondary)
-                        .padding(.horizontal, 10)
-                        .padding(.vertical, 5)
-                        .background(Color.gray.opacity(0.1))
-                        .cornerRadius(8)
-                } else if model.cyclesRemaining == -1 {
-                    Image(systemName: "infinity").foregroundColor(.secondary)
-                }
-            }
-            .padding(.top, 10) // Pequeño margen superior para que no toque el borde
-            
-            Spacer() // MUELLE SUPERIOR: Empuja el reloj hacia el centro
-            
-            // 2. CONTENIDO CENTRAL (ESTADO + RELOJ)
-            VStack(spacing: 30) {
-                // Estado actual
-                VStack(spacing: 10) {
-                    Text(model.mode == .work ? "TRABAJO (\(model.currentStyle.name))" : "DESCANSO")
-                        .font(.caption).fontWeight(.black).padding(8)
-                        .background(model.mode == .work ? Color.orange.opacity(0.2) : Color.blue.opacity(0.2))
-                        .cornerRadius(8)
-                        .foregroundColor(model.mode == .work ? .orange : .blue)
-                    Text(model.mode == .work ? "Mantén el enfoque." : "¡Levántate y estira!")
-                        .font(.body).foregroundColor(.secondary)
-                }
-                
-                // Reloj + Arco
-                VStack(spacing: -35) {
-                    let totalSeconds = Double((model.mode == .work ? model.currentStyle.workMinutes : model.currentStyle.breakMinutes) * 60)
-                    let secondsPassed = totalSeconds - Double(model.timeRemaining)
-                    let progress = secondsPassed / max(1.0, totalSeconds)
-                    
-                    DynamicProgressArc(progress: progress, mode: model.mode)
-                        .frame(width: 320, height: 160)
-                    
-                    Text(formatTime(seconds: model.timeRemaining))
-                        .font(.system(size: 85, weight: .bold, design: .monospaced))
-                }
-                .padding(.top, 20)
-            }
-            
-            Spacer() // MUELLE INFERIOR: Empuja el botón hacia abajo
-            
-            // 3. CONTROLES (FIJO ABAJO CON MARGEN)
             HStack(spacing: 20) {
                 Button(action: { model.isActive ? model.pauseTimer() : model.resumeTimer() }) {
-                    Text(model.isActive ? "Pausar" : "Reanudar")
-                        .font(.title2)
-                        .frame(width: 140, height: 50)
-                        .background(Color.primary)
-                        .foregroundColor(Color(UIColor.systemBackground))
-                        .cornerRadius(12)
+                    Image(systemName: model.isActive ? "pause.fill" : "play.fill")
+                        .font(.title).foregroundColor(.white)
+                        .frame(width: 80, height: 80)
+                        .background(model.mode == .work ? Color.orange : Color.blue).clipShape(Circle())
                 }
-                .buttonStyle(.plain)
+                
+                Button(action: { model.resetToMenu() }) {
+                    Image(systemName: "house.fill")
+                        .font(.headline).foregroundColor(.gray)
+                        .frame(width: 50, height: 50)
+                        .background(Color.gray.opacity(0.1)).clipShape(Circle())
+                }
             }
-            .padding(.bottom, 40) // <--- Aquí está el margen inferior de seguridad que pediste
+            .padding(.bottom, 50)
         }
+        .padding(.top, 60)
     }
     
-    var finishedView: some View {
-        VStack(spacing: 20) {
-            Spacer()
-            Image(systemName: "checkmark.seal.fill").font(.system(size: 80)).foregroundColor(.green)
-            Text("¡Sesión Completada!").font(.largeTitle).bold()
-            Text("Has cumplido tu objetivo de hoy.").foregroundColor(.secondary)
-            Button("Volver al Menú") { model.resetToMenu() }.padding(.top, 20)
-            Spacer()
-        }
-    }
-    
-    func formatTime(seconds: Int) -> String {
-        let minutes = seconds / 60
-        let remainingSeconds = seconds % 60
-        return String(format: "%02d:%02d", minutes, remainingSeconds)
+    func formatSeconds(_ seconds: Int) -> String {
+        let m = seconds / 60
+        let s = seconds % 60
+        return String(format: "%02d:%02d", m, s)
     }
 }
 
-// --- COMPONENTES AUXILIARES ---
-
-struct DynamicProgressArc: View {
-    var progress: Double
-    var mode: AppMode
-    
-    let startTrim: CGFloat = 0.15
-    let endTrim: CGFloat = 0.85
-    
-    var gradientColors: [Color] {
-        switch mode {
-        case .work: return [Color.orange, Color.red]
-        case .breakTime: return [Color.cyan, Color.blue]
-        default: return [.gray]
-        }
-    }
-    
+struct FinishedView: View {
+    @ObservedObject var model: PomodoroModel
     var body: some View {
-        ZStack {
-            Circle()
-                .trim(from: startTrim, to: endTrim)
-                .stroke(style: StrokeStyle(lineWidth: 20, lineCap: .round))
-                .foregroundColor(Color.gray.opacity(0.2))
-                .rotationEffect(Angle(degrees: 90))
-            
-            let progressTrimEnd = startTrim + ((endTrim - startTrim) * progress)
-            
-            Circle()
-                .trim(from: startTrim, to: progressTrimEnd)
-                .stroke(
-                    LinearGradient(gradient: Gradient(colors: gradientColors), startPoint: .leading, endPoint: .trailing),
-                    style: StrokeStyle(lineWidth: 20, lineCap: .round)
-                )
-                .rotationEffect(Angle(degrees: 90))
-                .animation(.linear(duration: 1.0), value: progress)
+        VStack(spacing: 20) {
+            Image(systemName: "checkmark.seal.fill").font(.system(size: 80)).foregroundColor(.green)
+            Text("¡Sesión Terminada!").font(.largeTitle).fontWeight(.bold)
+            Button("Volver al Menú") { model.resetToMenu() }
+                .buttonStyle(.borderedProminent).tint(.green)
         }
     }
 }
 
-struct WelcomeButtonStyle: ButtonStyle {
-    var color: Color
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .padding()
-            .frame(width: 160, height: 160)
-            .background(color.opacity(configuration.isPressed ? 0.7 : 1.0))
-            .foregroundColor(.white)
-            .cornerRadius(20)
-            .scaleEffect(configuration.isPressed ? 0.95 : 1.0)
+struct StyleCardView: View {
+    let style: WorkStyle
+    let isSelected: Bool
+    var body: some View {
+        VStack(spacing: 12) {
+            Image(systemName: style.icon).font(.system(size: 40)).foregroundColor(isSelected ? .white : .orange)
+            Text(style.name).font(.headline).foregroundColor(isSelected ? .white : .primary)
+            VStack(alignment: .leading, spacing: 4) {
+                HStack { Image(systemName: "brain.head.profile"); Text("\(style.workMinutes)m") }
+                HStack { Image(systemName: "cup.and.saucer.fill"); Text("\(style.breakMinutes)m") }
+            }
+            .font(.caption).foregroundColor(isSelected ? .white.opacity(0.8) : .gray)
+        }
+        .padding().frame(width: 150, height: 160)
+        .background(isSelected ? Color.orange : Color.orange.opacity(0.05))
+        .cornerRadius(20)
     }
 }
 
+struct InfoTag: View {
+    let icon: String
+    let text: String
+    var body: some View {
+        HStack(spacing: 6) { Image(systemName: icon); Text(text) }
+        .font(.subheadline).padding(.horizontal, 12).padding(.vertical, 6)
+        .background(Color.gray.opacity(0.1)).cornerRadius(8)
+    }
+}
