@@ -1,5 +1,6 @@
 import Foundation
-import Combine // Importante para que funcione @Published
+import Combine
+import ActivityKit // ¡NUEVO! Importamos la librería de widgets
 
 // 1. Definimos los Estilos de Trabajo
 struct WorkStyle {
@@ -21,12 +22,12 @@ let availableStyles = [
     WorkStyle(name: "Profundo", workMinutes: 50, breakMinutes: 10, icon: "brain")
 ]
 
-// 3. Estados de la App (Asegurándonos de incluir 'finished')
+// 3. Estados de la App
 enum AppMode {
     case welcome
     case work
     case breakTime
-    case finished // <--- Este es el que te daba error antes
+    case finished
 }
 
 class PomodoroModel: ObservableObject {
@@ -46,6 +47,9 @@ class PomodoroModel: ObservableObject {
     @Published var cyclesRemaining: Int = 0
     
     private var timer: Timer?
+    
+    // ¡NUEVO! Guardamos la actividad actual para poder cerrarla luego
+    var currentActivity: Activity<PomodoroAttributes>?
     
     // --- LÓGICA DE INICIO ---
     
@@ -88,6 +92,9 @@ class PomodoroModel: ObservableObject {
                 self.handleTimerEnd()
             }
         }
+        
+        // ¡NUEVO! Lanzamos la Live Activity cada vez que el reloj corre
+        startLiveActivity()
     }
     
     private func handleTimerEnd() {
@@ -119,14 +126,19 @@ class PomodoroModel: ObservableObject {
         isActive = false
         timer?.invalidate()
         timer = nil
+        
+        // ¡NUEVO! Cerramos la Live Activity si se para el reloj
+        endLiveActivity()
     }
     
     func pauseTimer() {
         stopTimer()
+        updateLiveActivity()
     }
     
     func resumeTimer() {
         startTimer()
+        updateLiveActivity()
     }
     
     func snoozeWork() {
@@ -144,4 +156,84 @@ class PomodoroModel: ObservableObject {
         stopTimer()
         mode = .welcome
     }
+    
+    // MARK: - LIVE ACTIVITY MANAGER (¡NUEVO!)
+    
+    private func startLiveActivity() {
+        guard ActivityAuthorizationInfo().areActivitiesEnabled else { return }
+        
+        let futureDate = Date().addingTimeInterval(TimeInterval(timeRemaining))
+        let isWorkPhase = (mode == .work)
+        
+        // Usamos el nombre de tu estilo (ej. "Sprint" o "Profundo") en el widget
+        let attributes = PomodoroAttributes(sessionName: "Estilo: \(currentStyle.name)")
+        let initialState = PomodoroAttributes.ContentState(
+                    endTime: futureDate,
+                    modeName: isWorkPhase ? "Trabajo" : "Descanso",
+                    isWork: isWorkPhase,
+                    isPaused: false, // <-- ¡Añadido!
+                    pausedTime: ""   // <-- ¡Añadido!
+                )
+        let content = ActivityContent(state: initialState, staleDate: nil)
+        
+        Task {
+            if let activity = currentActivity {
+                await activity.update(content)
+            } else {
+                do {
+                    currentActivity = try Activity.request(
+                        attributes: attributes,
+                        content: content,
+                        pushType: nil
+                    )
+                } catch {
+                    print("Error Live Activity: \(error.localizedDescription)")
+                }
+            }
+        }
+    }
+    
+    private func endLiveActivity() {
+        let isWorkPhase = (mode == .work)
+        let finalState = PomodoroAttributes.ContentState(
+                    endTime: Date(),
+                    modeName: "Finalizado",
+                    isWork: isWorkPhase,
+                    isPaused: true,  // <-- ¡Añadido!
+                    pausedTime: "00:00" // <-- ¡Añadido!
+                )
+        let content = ActivityContent(state: finalState, staleDate: nil)
+        
+        Task {
+            await currentActivity?.end(content, dismissalPolicy: .immediate)
+            currentActivity = nil
+        }
+        
+    }
+    // Esta función avisa al widget de que hemos cambiado de estado (Pausa/Play)
+    private func updateLiveActivity() {
+            guard let activity = currentActivity else { return }
+            
+            let futureDate = Date().addingTimeInterval(TimeInterval(timeRemaining))
+            let isWorkPhase = (mode == .work)
+            
+            // Formateamos los segundos en "MM:SS" para el texto congelado
+            let minutes = timeRemaining / 60
+            let seconds = timeRemaining % 60
+            let timeString = String(format: "%02d:%02d", minutes, seconds)
+            
+            let updatedState = PomodoroAttributes.ContentState(
+                endTime: futureDate,
+                modeName: isWorkPhase ? "Trabajo" : "Descanso",
+                isWork: isWorkPhase,
+                isPaused: !isActive, // Si la app no está activa, el widget está pausado
+                pausedTime: timeString
+            )
+            
+            let content = ActivityContent(state: updatedState, staleDate: nil)
+            
+            Task {
+                await activity.update(content)
+            }
+        }
 }

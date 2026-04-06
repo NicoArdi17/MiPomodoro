@@ -6,6 +6,15 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		E338059F2F8424D100C0B4D8 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E338059C2F8424D100C0B4D8 /* ContentView.swift */; };
+		E33805A02F8424D100C0B4D8 /* MiPomodoroApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E338059D2F8424D100C0B4D8 /* MiPomodoroApp.swift */; };
+		E33805A12F8424D100C0B4D8 /* PomodoroModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E338059E2F8424D100C0B4D8 /* PomodoroModel.swift */; };
+		E3C2C9F12F805B1C00CD9F46 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E3C2C9F02F805B1C00CD9F46 /* WidgetKit.framework */; };
+		E3C2C9F32F805B1C00CD9F46 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E3C2C9F22F805B1C00CD9F46 /* SwiftUI.framework */; };
+		E3C2CA002F805B1E00CD9F46 /* PomodoroWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = E3C2C9EE2F805B1C00CD9F46 /* PomodoroWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		E35850762F39FCA200200CBF /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -21,14 +30,58 @@
 			remoteGlobalIDString = E35850672F39FCA100200CBF;
 			remoteInfo = MiPomodoro;
 		};
+		E3C2C9FE2F805B1E00CD9F46 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E35850602F39FCA100200CBF /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E3C2C9ED2F805B1C00CD9F46;
+			remoteInfo = PomodoroWidgetExtension;
+		};
 /* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		E3C2CA012F805B1E00CD9F46 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				E3C2CA002F805B1E00CD9F46 /* PomodoroWidgetExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		E31C11F22F48A64300A098B5 /* MiPomodoro */ = {isa = PBXFileReference; lastKnownFileType = folder; path = MiPomodoro; sourceTree = "<group>"; };
+		E338059C2F8424D100C0B4D8 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ContentView.swift; path = MiPomodoro/ContentView.swift; sourceTree = "<group>"; };
+		E338059D2F8424D100C0B4D8 /* MiPomodoroApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = MiPomodoroApp.swift; path = MiPomodoro/MiPomodoroApp.swift; sourceTree = "<group>"; };
+		E338059E2F8424D100C0B4D8 /* PomodoroModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = PomodoroModel.swift; path = MiPomodoro/PomodoroModel.swift; sourceTree = "<group>"; };
 		E35850682F39FCA100200CBF /* MiPomodoro.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MiPomodoro.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		E35850752F39FCA200200CBF /* MiPomodoroTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MiPomodoroTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		E358507F2F39FCA200200CBF /* MiPomodoroUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MiPomodoroUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		E3C2C9EE2F805B1C00CD9F46 /* PomodoroWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = PomodoroWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		E3C2C9F02F805B1C00CD9F46 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = /System/Library/Frameworks/WidgetKit.framework; sourceTree = "<absolute>"; };
+		E3C2C9F22F805B1C00CD9F46 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = /System/Library/Frameworks/SwiftUI.framework; sourceTree = "<absolute>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		E33805A82F84281B00C0B4D8 /* Exceptions for "PomodoroWidget" folder in "MiPomodoro" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				PomodoroAttributes.swift,
+			);
+			target = E35850672F39FCA100200CBF /* MiPomodoro */;
+		};
+		E3C2CA042F805B1E00CD9F46 /* Exceptions for "PomodoroWidget" folder in "PomodoroWidgetExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = E3C2C9ED2F805B1C00CD9F46 /* PomodoroWidgetExtension */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		E35850782F39FCA200200CBF /* MiPomodoroTests */ = {
@@ -39,6 +92,15 @@
 		E35850822F39FCA200200CBF /* MiPomodoroUITests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = MiPomodoroUITests;
+			sourceTree = "<group>";
+		};
+		E3C2C9F42F805B1C00CD9F46 /* PomodoroWidget */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				E33805A82F84281B00C0B4D8 /* Exceptions for "PomodoroWidget" folder in "MiPomodoro" target */,
+				E3C2CA042F805B1E00CD9F46 /* Exceptions for "PomodoroWidget" folder in "PomodoroWidgetExtension" target */,
+			);
+			path = PomodoroWidget;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -65,15 +127,29 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		E3C2C9EB2F805B1C00CD9F46 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E3C2C9F32F805B1C00CD9F46 /* SwiftUI.framework in Frameworks */,
+				E3C2C9F12F805B1C00CD9F46 /* WidgetKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
 		E358505F2F39FCA100200CBF = {
 			isa = PBXGroup;
 			children = (
+				E338059C2F8424D100C0B4D8 /* ContentView.swift */,
+				E338059D2F8424D100C0B4D8 /* MiPomodoroApp.swift */,
+				E338059E2F8424D100C0B4D8 /* PomodoroModel.swift */,
 				E31C11F22F48A64300A098B5 /* MiPomodoro */,
 				E35850782F39FCA200200CBF /* MiPomodoroTests */,
 				E35850822F39FCA200200CBF /* MiPomodoroUITests */,
+				E3C2C9F42F805B1C00CD9F46 /* PomodoroWidget */,
+				E3C2C9EF2F805B1C00CD9F46 /* Frameworks */,
 				E35850692F39FCA100200CBF /* Products */,
 			);
 			sourceTree = "<group>";
@@ -84,8 +160,18 @@
 				E35850682F39FCA100200CBF /* MiPomodoro.app */,
 				E35850752F39FCA200200CBF /* MiPomodoroTests.xctest */,
 				E358507F2F39FCA200200CBF /* MiPomodoroUITests.xctest */,
+				E3C2C9EE2F805B1C00CD9F46 /* PomodoroWidgetExtension.appex */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		E3C2C9EF2F805B1C00CD9F46 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				E3C2C9F02F805B1C00CD9F46 /* WidgetKit.framework */,
+				E3C2C9F22F805B1C00CD9F46 /* SwiftUI.framework */,
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -98,10 +184,12 @@
 				E35850642F39FCA100200CBF /* Sources */,
 				E35850652F39FCA100200CBF /* Frameworks */,
 				E35850662F39FCA100200CBF /* Resources */,
+				E3C2CA012F805B1E00CD9F46 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				E3C2C9FF2F805B1E00CD9F46 /* PBXTargetDependency */,
 			);
 			name = MiPomodoro;
 			packageProductDependencies = (
@@ -156,6 +244,28 @@
 			productReference = E358507F2F39FCA200200CBF /* MiPomodoroUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
+		E3C2C9ED2F805B1C00CD9F46 /* PomodoroWidgetExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E3C2CA052F805B1E00CD9F46 /* Build configuration list for PBXNativeTarget "PomodoroWidgetExtension" */;
+			buildPhases = (
+				E3C2C9EA2F805B1C00CD9F46 /* Sources */,
+				E3C2C9EB2F805B1C00CD9F46 /* Frameworks */,
+				E3C2C9EC2F805B1C00CD9F46 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				E3C2C9F42F805B1C00CD9F46 /* PomodoroWidget */,
+			);
+			name = PomodoroWidgetExtension;
+			packageProductDependencies = (
+			);
+			productName = PomodoroWidgetExtension;
+			productReference = E3C2C9EE2F805B1C00CD9F46 /* PomodoroWidgetExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -163,8 +273,8 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 2620;
-				LastUpgradeCheck = 2620;
+				LastSwiftUpdateCheck = 2630;
+				LastUpgradeCheck = 2630;
 				TargetAttributes = {
 					E35850672F39FCA100200CBF = {
 						CreatedOnToolsVersion = 26.2;
@@ -176,6 +286,9 @@
 					E358507E2F39FCA200200CBF = {
 						CreatedOnToolsVersion = 26.2;
 						TestTargetID = E35850672F39FCA100200CBF;
+					};
+					E3C2C9ED2F805B1C00CD9F46 = {
+						CreatedOnToolsVersion = 26.3;
 					};
 				};
 			};
@@ -196,6 +309,7 @@
 				E35850672F39FCA100200CBF /* MiPomodoro */,
 				E35850742F39FCA200200CBF /* MiPomodoroTests */,
 				E358507E2F39FCA200200CBF /* MiPomodoroUITests */,
+				E3C2C9ED2F805B1C00CD9F46 /* PomodoroWidgetExtension */,
 			);
 		};
 /* End PBXProject section */
@@ -222,6 +336,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		E3C2C9EC2F805B1C00CD9F46 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -229,6 +350,9 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				E338059F2F8424D100C0B4D8 /* ContentView.swift in Sources */,
+				E33805A02F8424D100C0B4D8 /* MiPomodoroApp.swift in Sources */,
+				E33805A12F8424D100C0B4D8 /* PomodoroModel.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -240,6 +364,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		E358507B2F39FCA200200CBF /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E3C2C9EA2F805B1C00CD9F46 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -258,6 +389,11 @@
 			isa = PBXTargetDependency;
 			target = E35850672F39FCA100200CBF /* MiPomodoro */;
 			targetProxy = E35850802F39FCA200200CBF /* PBXContainerItemProxy */;
+		};
+		E3C2C9FF2F805B1E00CD9F46 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E3C2C9ED2F805B1C00CD9F46 /* PomodoroWidgetExtension */;
+			targetProxy = E3C2C9FE2F805B1E00CD9F46 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -296,6 +432,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
@@ -318,6 +455,7 @@
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 			};
@@ -357,6 +495,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -372,6 +511,7 @@
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
 			};
 			name = Release;
@@ -383,11 +523,13 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = 6838GH49HF;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -426,11 +568,13 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = 6838GH49HF;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -468,6 +612,7 @@
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
 				MACOSX_DEPLOYMENT_TARGET = 26.2;
@@ -493,6 +638,7 @@
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
 				MACOSX_DEPLOYMENT_TARGET = 26.2;
@@ -517,6 +663,7 @@
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
 				MACOSX_DEPLOYMENT_TARGET = 26.2;
@@ -541,6 +688,7 @@
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
 				MACOSX_DEPLOYMENT_TARGET = 26.2;
@@ -556,6 +704,90 @@
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2,7";
 				TEST_TARGET_NAME = MiPomodoro;
+				XROS_DEPLOYMENT_TARGET = 26.2;
+			};
+			name = Release;
+		};
+		E3C2CA022F805B1E00CD9F46 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = 6838GH49HF;
+				ENABLE_APP_SANDBOX = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = PomodoroWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = PomodoroWidget;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 26.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = NicolasArdila.MiPomodoro.PomodoroWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2,7";
+				XROS_DEPLOYMENT_TARGET = 26.2;
+			};
+			name = Debug;
+		};
+		E3C2CA032F805B1E00CD9F46 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = 6838GH49HF;
+				ENABLE_APP_SANDBOX = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = PomodoroWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = PomodoroWidget;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 26.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = NicolasArdila.MiPomodoro.PomodoroWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2,7";
 				XROS_DEPLOYMENT_TARGET = 26.2;
 			};
 			name = Release;
@@ -595,6 +827,15 @@
 			buildConfigurations = (
 				E35850902F39FCA200200CBF /* Debug */,
 				E35850912F39FCA200200CBF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		E3C2CA052F805B1E00CD9F46 /* Build configuration list for PBXNativeTarget "PomodoroWidgetExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E3C2CA022F805B1E00CD9F46 /* Debug */,
+				E3C2CA032F805B1E00CD9F46 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

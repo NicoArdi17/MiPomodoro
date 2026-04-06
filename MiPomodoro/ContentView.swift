@@ -170,7 +170,7 @@ struct ContentView: View {
                         .font(.title2)
                         .frame(width: 140, height: 50)
                         .background(Color.primary)
-                        .foregroundColor(Color(nsColor: .windowBackgroundColor))
+                        .foregroundColor(Color(UIColor.systemBackground))
                         .cornerRadius(12)
                 }
                 .buttonStyle(.plain)
@@ -249,8 +249,3 @@ struct WelcomeButtonStyle: ButtonStyle {
     }
 }
 
-extension Color {
-    init(nsColor: NSColor) {
-        self.init(nsColor)
-    }
-}
